@@ -1,0 +1,6 @@
+{
+  "name": "ScanAnything-S3",
+  "description": "Ứng dụng điều khiển, quét sóng Wi-Fi/BLE và quản lý mô-đun cho mạch ESP32-S3 theo phong cách Liquid Glass.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
