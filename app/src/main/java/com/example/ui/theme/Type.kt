@@ -8,7 +8,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.R
 
-val BeVietnamFontFamily = FontFamily(
+val MonoFontFamily = FontFamily(
     Font(R.font.be_vietnam_pro, FontWeight.Normal)
 )
 
@@ -18,42 +18,42 @@ val MonoFontFamily = FontFamily(
 
 val AppTypography = Typography(
     displaySmall = TextStyle(
-        fontFamily = BeVietnamFontFamily,
+        fontFamily = MonoFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 30.sp,
         lineHeight = 36.sp,
         letterSpacing = (-0.5).sp
     ),
     headlineMedium = TextStyle(
-        fontFamily = BeVietnamFontFamily,
+        fontFamily = MonoFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 24.sp,
         lineHeight = 30.sp,
         letterSpacing = (-0.3).sp
     ),
     headlineSmall = TextStyle(
-        fontFamily = BeVietnamFontFamily,
+        fontFamily = MonoFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 20.sp,
         lineHeight = 26.sp,
         letterSpacing = (-0.2).sp
     ),
     titleLarge = TextStyle(
-        fontFamily = BeVietnamFontFamily,
+        fontFamily = MonoFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 18.sp,
         lineHeight = 24.sp,
         letterSpacing = (-0.1).sp
     ),
     titleMedium = TextStyle(
-        fontFamily = BeVietnamFontFamily,
+        fontFamily = MonoFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 15.sp,
         lineHeight = 21.sp,
         letterSpacing = 0.sp
     ),
     titleSmall = TextStyle(
-        fontFamily = BeVietnamFontFamily,
+        fontFamily = MonoFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 13.sp,
         lineHeight = 18.sp,
@@ -81,21 +81,21 @@ val AppTypography = Typography(
         letterSpacing = 0.2.sp
     ),
     labelLarge = TextStyle(
-        fontFamily = BeVietnamFontFamily,
+        fontFamily = MonoFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
         lineHeight = 18.sp,
         letterSpacing = 0.1.sp
     ),
     labelMedium = TextStyle(
-        fontFamily = BeVietnamFontFamily,
+        fontFamily = MonoFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp,
         letterSpacing = 0.2.sp
     ),
     labelSmall = TextStyle(
-        fontFamily = BeVietnamFontFamily,
+        fontFamily = MonoFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
         lineHeight = 14.sp,

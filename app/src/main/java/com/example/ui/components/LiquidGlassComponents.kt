@@ -120,61 +120,31 @@ fun LiquidGlassBackground(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(glass.bgTop, glass.bgMid, glass.bgBottom)
-                )
-            )
+            .background(com.example.ui.theme.FlipperBg)
+            .drawBehind {
+                val step = 18.dp.toPx()
+                var x = 0f
+                while (x < size.width) {
+                    drawLine(
+                        color = com.example.ui.theme.FlipperGridLine,
+                        start = Offset(x, 0f),
+                        end = Offset(x, size.height),
+                        strokeWidth = 1f
+                    )
+                    x += step
+                }
+                var y = 0f
+                while (y < size.height) {
+                    drawLine(
+                        color = com.example.ui.theme.FlipperGridLine,
+                        start = Offset(0f, y),
+                        end = Offset(size.width, y),
+                        strokeWidth = 1f
+                    )
+                    y += step
+                }
+            }
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.img_liquid_backdrop_1797488512985),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            alpha = 0.62f,
-            modifier = Modifier.fillMaxSize()
-        )
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val radiusBase = min(size.width, size.height)
-            val cyanCenter = Offset(
-                x = size.width * (0.14f + 0.08f * drift),
-                y = size.height * (0.12f + 0.05f * (1f - drift))
-            )
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(glass.orbCyan, Color.Transparent),
-                    center = cyanCenter,
-                    radius = radiusBase * 0.65f
-                ),
-                radius = radiusBase * 0.65f,
-                center = cyanCenter
-            )
-            val violetCenter = Offset(
-                x = size.width * (0.88f - 0.07f * drift),
-                y = size.height * (0.28f + 0.08f * drift)
-            )
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(glass.orbViolet, Color.Transparent),
-                    center = violetCenter,
-                    radius = radiusBase * 0.72f
-                ),
-                radius = radiusBase * 0.72f,
-                center = violetCenter
-            )
-            val cobaltCenter = Offset(
-                x = size.width * (0.30f + 0.12f * (1f - drift)),
-                y = size.height * 0.88f
-            )
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(glass.orbCobalt, Color.Transparent),
-                    center = cobaltCenter,
-                    radius = radiusBase * 0.68f
-                ),
-                radius = radiusBase * 0.68f,
-                center = cobaltCenter
-            )
-        }
         content()
     }
 }
@@ -182,7 +152,7 @@ fun LiquidGlassBackground(
 @Composable
 fun LiquidGlassCard(
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = 24.dp,
+    cornerRadius: Dp = 14.dp,
     contentPadding: PaddingValues = PaddingValues(16.dp),
     subtle: Boolean = false,
     accentBorder: Color? = null,
@@ -211,21 +181,7 @@ fun LiquidGlassCard(
         modifier = modifier
             .clip(shape)
             .background(fillBrush)
-            .drawBehind {
-                drawLine(
-                    brush = Brush.horizontalGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            glass.glassSpecular,
-                            Color.Transparent
-                        )
-                    ),
-                    start = Offset(cornerRadius.toPx() * 0.7f, 1.dp.toPx()),
-                    end = Offset(size.width - cornerRadius.toPx() * 0.7f, 1.dp.toPx()),
-                    strokeWidth = 1.dp.toPx()
-                )
-            }
-            .border(width = 1.dp, brush = borderBrush, shape = shape)
+            .border(width = 1.5.dp, brush = borderBrush, shape = shape)
             .padding(contentPadding),
         content = content
     )
@@ -234,7 +190,7 @@ fun LiquidGlassCard(
 @Composable
 fun LiquidGlassAlertCard(
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = 22.dp,
+    cornerRadius: Dp = 14.dp,
     contentPadding: PaddingValues = PaddingValues(16.dp),
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -249,7 +205,7 @@ fun LiquidGlassAlertCard(
                 )
             )
             .border(
-                width = 1.dp,
+                width = 2.dp,
                 brush = Brush.linearGradient(
                     colors = listOf(glass.glassAlertBorderTop, glass.glassAlertBorderBottom)
                 ),
@@ -274,7 +230,7 @@ fun LiquidGlassActionButton(
     contentColor: Color = MaterialTheme.colorScheme.onSurface
 ) {
     val glass = LocalGlassColors.current
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(12.dp)
     val alpha by animateFloatAsState(if (enabled) 1f else 0.48f, label = "btn_alpha")
     val bgBrush = if (filled) {
         Brush.linearGradient(
@@ -297,14 +253,14 @@ fun LiquidGlassActionButton(
             accentStart.copy(alpha = 0.26f * alpha)
         )
     )
-    val effectiveTextColor = (if (filled) Color.White else contentColor).copy(alpha = alpha)
+    val effectiveTextColor = (if (filled) Color.Black else contentColor).copy(alpha = alpha)
 
     Row(
         modifier = modifier
             .heightIn(min = 48.dp)
             .clip(shape)
             .background(bgBrush)
-            .border(1.dp, borderBrush, shape)
+            .border(1.5.dp, borderBrush, shape)
             .clickable(
                 enabled = enabled && !isLoading,
                 interactionSource = remember { MutableInteractionSource() },
@@ -354,18 +310,15 @@ fun LiquidGlassChip(
     val shape = CircleShape
     val bgBrush = if (selected) {
         Brush.linearGradient(
-            colors = listOf(
-                selectedColor.copy(alpha = 0.34f),
-                glass.violetAccent.copy(alpha = 0.22f)
-            )
+            colors = listOf(selectedColor, selectedColor)
         )
     } else {
         Brush.verticalGradient(
             colors = listOf(glass.glassSubtleFillTop, glass.glassSubtleFillBottom)
         )
     }
-    val borderColor = if (selected) selectedColor.copy(alpha = 0.72f) else glass.glassBorderTop.copy(alpha = 0.22f)
-    val textColor = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+    val borderColor = if (selected) selectedColor else glass.glassBorderTop.copy(alpha = 0.35f)
+    val textColor = if (selected) Color.Black else MaterialTheme.colorScheme.onSurfaceVariant
 
     Box(
         modifier = modifier.heightIn(min = 48.dp),
@@ -377,7 +330,7 @@ fun LiquidGlassChip(
                 .height(36.dp)
                 .clip(shape)
                 .background(bgBrush)
-                .border(1.dp, borderColor, shape)
+                .border(1.5.dp, borderColor, shape)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = ripple(color = Color.White.copy(alpha = 0.25f)),
@@ -397,7 +350,7 @@ fun LiquidGlassChip(
                 Spacer(Modifier.width(6.dp))
             }
             Text(
-                text = label,
+                text = if (selected) "\u25B8 " + label else label,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                 color = textColor,
@@ -420,7 +373,7 @@ fun LiquidGlassTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     onClear: (() -> Unit)? = null,
-    shape: Shape = RoundedCornerShape(18.dp)
+    shape: Shape = RoundedCornerShape(6.dp)
 ) {
     val glass = LocalGlassColors.current
     val borderColor = when {
@@ -567,6 +520,16 @@ fun LiquidGlassTopHeader(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
+        Box(
+            modifier = Modifier
+                .size(46.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(FlipperOrange),
+            contentAlignment = Alignment.Center
+        ) {
+            PixelDolphin(pixelSize = 2.6.dp)
+        }
+        Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
             Text(
                 text = title,
@@ -610,7 +573,7 @@ fun LiquidGlassErrorBanner(
     ) {
         if (error != null) {
             LiquidGlassAlertCard(
-                cornerRadius = 18.dp,
+                cornerRadius = 8.dp,
                 contentPadding = PaddingValues(start = 14.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -669,7 +632,7 @@ fun LiquidGlassBottomBar(
     modifier: Modifier = Modifier
 ) {
     val glass = LocalGlassColors.current
-    val shape = RoundedCornerShape(34.dp)
+    val shape = RoundedCornerShape(16.dp)
     val selectedIndex = AppDestinations.indexOfFirst { it.route == currentRoute }.coerceAtLeast(0)
 
     Box(
@@ -724,13 +687,13 @@ fun LiquidGlassBottomBar(
                     .offset(x = indicatorOffset)
                     .width(itemWidth)
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(28.dp))
+                    .clip(RoundedCornerShape(11.dp))
                     .background(
                         Brush.linearGradient(
                             colors = listOf(glass.glassDockActiveTop, glass.glassDockActiveBottom)
                         )
                     )
-                    .border(1.dp, glass.glassDockActiveBorder, RoundedCornerShape(28.dp))
+                    .border(1.dp, glass.glassDockActiveBorder, RoundedCornerShape(11.dp))
             )
 
             Row(modifier = Modifier.fillMaxSize()) {
@@ -743,7 +706,7 @@ fun LiquidGlassBottomBar(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .clip(RoundedCornerShape(28.dp))
+                            .clip(RoundedCornerShape(11.dp))
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = ripple(color = Color.White.copy(alpha = 0.2f)),
@@ -757,7 +720,7 @@ fun LiquidGlassBottomBar(
                             Icon(
                                 imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
                                 contentDescription = stringResource(dest.labelRes),
-                                tint = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = if (selected) Color.Black else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(22.dp)
                             )
                             if (showDot) {
@@ -775,7 +738,7 @@ fun LiquidGlassBottomBar(
                             text = stringResource(dest.labelRes),
                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
                             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                            color = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = if (selected) Color.Black else MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -795,7 +758,7 @@ fun LiquidGlassNavRail(
     modifier: Modifier = Modifier
 ) {
     val glass = LocalGlassColors.current
-    val shape = RoundedCornerShape(30.dp)
+    val shape = RoundedCornerShape(12.dp)
     Column(
         modifier = modifier
             .statusBarsPadding()
@@ -829,7 +792,7 @@ fun LiquidGlassNavRail(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 64.dp)
-                    .clip(RoundedCornerShape(22.dp))
+                    .clip(RoundedCornerShape(11.dp))
                     .then(
                         if (selected) {
                             Modifier
@@ -838,7 +801,7 @@ fun LiquidGlassNavRail(
                                         colors = listOf(glass.glassDockActiveTop, glass.glassDockActiveBottom)
                                     )
                                 )
-                                .border(1.dp, glass.glassDockActiveBorder, RoundedCornerShape(22.dp))
+                                .border(1.dp, glass.glassDockActiveBorder, RoundedCornerShape(11.dp))
                         } else {
                             Modifier
                         }
@@ -856,7 +819,7 @@ fun LiquidGlassNavRail(
                     Icon(
                         imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
                         contentDescription = stringResource(dest.labelRes),
-                        tint = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = if (selected) Color.Black else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(22.dp)
                     )
                     if (showDot) {
@@ -873,7 +836,7 @@ fun LiquidGlassNavRail(
                 Text(
                     text = stringResource(dest.labelRes),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
-                    color = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (selected) Color.Black else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1
                 )
             }

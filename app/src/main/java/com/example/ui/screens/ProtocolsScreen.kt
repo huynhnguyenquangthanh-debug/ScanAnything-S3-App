@@ -232,7 +232,7 @@ private fun ProtocolModuleCard(
     }
 
     LiquidGlassCard(
-        cornerRadius = 24.dp,
+        cornerRadius = 14.dp,
         contentPadding = PaddingValues(18.dp),
         subtle = !isReady,
         accentBorder = if (isReady) accentColor else null,
@@ -324,7 +324,7 @@ private fun PeripheralCompactCard(
     }
 
     LiquidGlassCard(
-        cornerRadius = 20.dp,
+        cornerRadius = 14.dp,
         contentPadding = PaddingValues(14.dp),
         subtle = !isReady,
         accentBorder = if (isReady) glass.skyAccent.copy(alpha = 0.6f) else null,

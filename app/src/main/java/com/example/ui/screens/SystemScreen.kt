@@ -523,7 +523,7 @@ fun SystemScreen(
         // Reboot Card
         item(key = "reboot") {
             LiquidGlassAlertCard(
-                cornerRadius = 22.dp,
+                cornerRadius = 14.dp,
                 contentPadding = PaddingValues(16.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {

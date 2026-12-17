@@ -219,7 +219,7 @@ private fun AliasItemCard(
     val glass = LocalGlassColors.current
     val vendor = remember(alias.mac) { VendorLookup.resolveVendor(alias.mac) }
     LiquidGlassCard(
-        cornerRadius = 20.dp,
+        cornerRadius = 14.dp,
         contentPadding = PaddingValues(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 6.dp),
         subtle = true,
         accentBorder = glass.skyAccent.copy(alpha = 0.45f),

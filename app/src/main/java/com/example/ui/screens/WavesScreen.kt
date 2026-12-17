@@ -85,6 +85,11 @@ import com.example.ui.MainUiState
 import com.example.ui.components.ChannelAnalyzerChart
 import com.example.ui.components.LiquidGlassActionButton
 import com.example.ui.components.LiquidGlassAlertCard
+import com.example.ui.components.FlipperCard
+import com.example.ui.components.FlipperButton
+import com.example.ui.components.FlipperLed
+import com.example.ui.components.PixelDolphin
+import com.example.ui.components.FlipperLcdPanel
 import com.example.ui.components.LiquidGlassCard
 import com.example.ui.components.LiquidGlassChip
 import com.example.ui.components.LiquidGlassErrorBanner
@@ -147,6 +152,117 @@ fun WavesScreen(
                 connectionState = state.connectionState,
                 onStatusClick = onOpenSystemTab
             )
+        }
+
+        item(key = "flipper_banner") {
+            FlipperCard(
+                borderColor = com.example.ui.theme.FlipperOrange,
+                backgroundColor = com.example.ui.theme.FlipperBannerBg,
+                glowColor = com.example.ui.theme.FlipperOrange,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    PixelDolphin(pixelSize = 3.6.dp)
+                    Spacer(Modifier.width(14.dp))
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = "CH\u00C0O TH\u00C0NH!",
+                            color = com.example.ui.theme.FlipperTextOnOrange,
+                            fontWeight = FontWeight.ExtraBold,
+                            fontFamily = MonoFontFamily,
+                            fontSize = 18.sp
+                        )
+                        Text(
+                            text = "ESP32-S3 READY!",
+                            color = com.example.ui.theme.FlipperTextOnOrange,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = MonoFontFamily,
+                            fontSize = 13.sp
+                        )
+                        Text(
+                            text = "Wi-Fi: ${state.wifiNetworks.size}  BLE: ${state.bleDevices.size}",
+                            color = com.example.ui.theme.FlipperTextOnOrange,
+                            fontFamily = MonoFontFamily,
+                            fontSize = 11.sp
+                        )
+                    }
+                    FlipperLed(color = com.example.ui.theme.FlipperLedGreen, size = 10.dp)
+                }
+            }
+        }
+
+        item(key = "flipper_modules") {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                FlipperCard(modifier = Modifier.weight(1f)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "SUB-GHz (RF)",
+                                color = com.example.ui.theme.FlipperOrangeGlow,
+                                fontFamily = MonoFontFamily,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 12.sp
+                            )
+                            FlipperLed(color = com.example.ui.theme.FlipperOrange)
+                        }
+                        Text(
+                            text = "433.92 MHz",
+                            color = com.example.ui.theme.FlipperTextMuted,
+                            fontFamily = MonoFontFamily,
+                            fontSize = 11.sp
+                        )
+                        FlipperButton(
+                            text = "QU\u00C9T",
+                            isPrimary = false,
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = onScanWifi
+                        )
+                    }
+                }
+                FlipperCard(modifier = Modifier.weight(1f)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "INFRARED (IR)",
+                                color = com.example.ui.theme.FlipperOrangeGlow,
+                                fontFamily = MonoFontFamily,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 12.sp
+                            )
+                            FlipperLed(color = com.example.ui.theme.FlipperLedRed)
+                        }
+                        Text(
+                            text = "\u0110\u1ECDc / Ph\u00E1t m\u00E3",
+                            color = com.example.ui.theme.FlipperTextMuted,
+                            fontFamily = MonoFontFamily,
+                            fontSize = 11.sp
+                        )
+                        FlipperButton(
+                            text = "H\u1ECCC L\u1EC6NH",
+                            isPrimary = true,
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = onOpenSystemTab
+                        )
+                    }
+                }
+            }
         }
 
         item(key = "error_banner") {
@@ -559,7 +675,7 @@ private fun DeviceGlassCard(
     }
 
     LiquidGlassCard(
-        cornerRadius = 20.dp,
+        cornerRadius = 14.dp,
         contentPadding = PaddingValues(14.dp),
         subtle = !item.isRogueSuspect,
         accentBorder = when {
@@ -599,7 +715,7 @@ private fun DeviceGlassCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = displayTitle,
+                        text = "\u25B8 " + displayTitle,
                         style = MaterialTheme.typography.titleMedium,
                         color = if (!hasAlias && item.rawName.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant
                         else MaterialTheme.colorScheme.onSurface,
