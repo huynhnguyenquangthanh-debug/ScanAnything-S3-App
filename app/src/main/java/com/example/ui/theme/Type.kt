@@ -9,10 +9,6 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 
 val MonoFontFamily = FontFamily(
-    Font(R.font.be_vietnam_pro, FontWeight.Normal)
-)
-
-val MonoFontFamily = FontFamily(
     Font(R.font.jetbrains_mono, FontWeight.Normal)
 )
 
