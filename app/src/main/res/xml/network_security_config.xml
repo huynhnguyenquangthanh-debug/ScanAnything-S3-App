@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- ESP32-S3 serves its REST API over plain HTTP on its SoftAP (192.168.4.1)
+         or user-configured local LAN IPs/mDNS hosts. Because Android's XML config
+         does not accept CIDR ranges for arbitrary RFC1918 subnets, cleartext is
+         permitted here and strictly restricted to local/LAN targets in
+         Esp32UrlValidator (public internet hosts require HTTPS). -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

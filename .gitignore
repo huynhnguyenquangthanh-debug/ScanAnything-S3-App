@@ -1,28 +1,19 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-
-# Dependencies
-node_modules
-
-# Build outputs
-dist
-dist-ssr
-*.local
-
-# Environment files
-.env
-.env.local
-.env.*.local
-
-# Editor & OS files
-.vscode/*
-!.vscode/extensions.json
-.idea
+*.iml
+.gradle
+.kotlin
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+.env
+debug.keystore
+.android-preview/
