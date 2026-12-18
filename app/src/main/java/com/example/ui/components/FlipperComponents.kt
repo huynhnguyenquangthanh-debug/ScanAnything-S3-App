@@ -46,6 +46,15 @@ import androidx.compose.ui.res.painterResource
 import com.example.R
 import com.example.ui.theme.FlipperOrange
 import com.example.ui.theme.MonoFontFamily
+import com.example.ui.theme.FlipperBg
+import com.example.ui.theme.FlipperFrameDark
+import com.example.ui.theme.FlipperFrameLight
+import com.example.ui.theme.FlipperGridLine
+import com.example.ui.theme.FlipperOrangeDim
+import com.example.ui.theme.FlipperOrangeGlow
+import com.example.ui.theme.FlipperSurface
+import com.example.ui.theme.FlipperTextMuted
+import com.example.ui.theme.FlipperTextOnOrange
 
 val FlipperLcdOrange = Color(0xFFFF9E2C)
 val FlipperBlack = Color(0xFF0A0A0A)

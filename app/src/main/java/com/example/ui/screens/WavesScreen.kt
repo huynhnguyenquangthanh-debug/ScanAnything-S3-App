@@ -98,6 +98,13 @@ import com.example.ui.components.LiquidGlassTopHeader
 import com.example.ui.components.StatusPillBadge
 import com.example.ui.theme.LocalGlassColors
 import com.example.ui.theme.MonoFontFamily
+import com.example.ui.theme.FlipperBannerBg
+import com.example.ui.theme.FlipperLedGreen
+import com.example.ui.theme.FlipperLedRed
+import com.example.ui.theme.FlipperOrange
+import com.example.ui.theme.FlipperOrangeGlow
+import com.example.ui.theme.FlipperTextMuted
+import com.example.ui.theme.FlipperTextOnOrange
 
 @Composable
 fun WavesScreen(

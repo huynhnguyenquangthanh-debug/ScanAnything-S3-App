@@ -99,6 +99,8 @@ import com.example.ui.ROUTE_WAVES
 import com.example.ui.theme.FlipperOrange
 import com.example.ui.theme.LocalGlassColors
 import com.example.ui.toLocalizedMessage
+import com.example.ui.theme.FlipperBg
+import com.example.ui.theme.FlipperGridLine
 import kotlin.math.min
 
 @Composable
