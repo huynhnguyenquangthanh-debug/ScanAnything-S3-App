@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Be Vietnam Pro Local";
+  src: url("/fonts/be_vietnam_pro.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Local";
+  src: url("/fonts/jetbrains_mono.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Be Vietnam Pro", "Be Vietnam Pro Local", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Local", ui-monospace, SFMono-Regular, monospace;
+
+  /* Core Flipper-inspired palette (from Color.kt) */
+  --color-abyss: #0a0a0a;
+  --color-flipper-bg: #0d0e10;
+  --color-flipper-surface: #17191d;
+  --color-flipper-surface-alt: #1f2227;
+  --color-flipper-frame-dark: #2b2f36;
+  --color-flipper-frame-light: #454a54;
+  --color-flipper-orange: #ff7a00;
+  --color-flipper-orange-glow: #ff9a2e;
+  --color-flipper-orange-dim: #4a280b;
+  --color-flipper-banner: #e8862e;
+  --color-flipper-muted: #9aa0a6;
+  --color-flipper-on-orange: #120c06;
+  --color-flipper-led-red: #ff3b30;
+  --color-flipper-led-green: #34c759;
+
+  --color-sky-accent: #ff8200;
+  --color-cyan-accent: #ff9e2c;
+  --color-indigo-accent: #ffb25e;
+  --color-violet-accent: #ffc98a;
+  --color-deep-violet: #e56e00;
+
+  --color-ink-primary: #fff6e9;
+  --color-ink-secondary: #d8c7ae;
+  --color-ink-muted: #9a8a72;
+
+  --color-rose-error: #ff5a4e;
+  --color-rose-container: #40120c;
+  --color-on-rose-container: #ffd5cf;
+
+  --color-signal-strong: #7bd88f;
+  --color-signal-medium: #ffb020;
+  --color-signal-weak: #ff5a4e;
+
+  --color-glass-fill-top: #171512;
+  --color-glass-fill-mid: #141311;
+  --color-glass-subtle-top: #181818;
+  --color-glass-subtle-bottom: #121212;
+  --color-glass-input: #0e0e0e;
+  --color-glass-dock-top: #161616;
+  --color-glass-dock-bottom: #0e0e0e;
+  --color-glass-dialog-top: #1e1e1e;
+  --color-glass-dialog-bottom: #141414;
+  --color-glass-alert-top: #33120c;
+  --color-glass-alert-bottom: #240d09;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #0d0e10;
+    color: #fff6e9;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #ff9e2c;
+    outline-offset: 2px;
+  }
+}
+
+.flipper-grid-bg {
+  background-color: #0d0e10;
+  background-image:
+    linear-gradient(to right, #1d2025 1px, transparent 1px),
+    linear-gradient(to bottom, #1d2025 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Chamfered CutCornerShape(10px) border+surface stack */
+.flipper-cut-outer {
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+
+.flipper-cut-inner {
+  clip-path: polygon(
+    9px 0,
+    calc(100% - 9px) 0,
+    100% 9px,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    9px 100%,
+    0 calc(100% - 9px),
+    0 9px
+  );
+}
+
+.flipper-cut-frame {
+  clip-path: polygon(
+    7px 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0 calc(100% - 7px),
+    0 7px
+  );
+}
+
+.flipper-btn-outer {
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 calc(100% - 6px),
+    0 6px
+  );
+}
+
+.flipper-btn-inner {
+  clip-path: polygon(
+    5.5px 0,
+    calc(100% - 5.5px) 0,
+    100% 5.5px,
+    100% calc(100% - 5.5px),
+    calc(100% - 5.5px) 100%,
+    5.5px 100%,
+    0 calc(100% - 5.5px),
+    0 5.5px
+  );
+}
+
+.flipper-card-glow {
+  filter: drop-shadow(0 6px 14px rgba(255, 122, 0, 0.32));
+}
+
+.flipper-btn-glow {
+  filter: drop-shadow(0 4px 10px rgba(255, 122, 0, 0.42));
+}
+
+.flipper-led-orange {
+  box-shadow: 0 0 8px 1px rgba(255, 122, 0, 0.75);
+}
+
+.flipper-led-green {
+  box-shadow: 0 0 8px 1px rgba(52, 199, 89, 0.78);
+}
+
+.flipper-led-red {
+  box-shadow: 0 0 8px 1px rgba(255, 59, 48, 0.78);
+}
+
+/* Custom transparent-track range input layered over SVG fill bar */
+.led-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.led-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.led-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #0d0e10;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  margin-top: -7px;
+  transition: transform 140ms ease;
+}
+
+.led-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.led-range::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.led-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #0d0e10;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  transition: transform 140ms ease;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
